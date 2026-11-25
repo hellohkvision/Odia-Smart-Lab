@@ -1,0 +1,153 @@
+/* Odia Smart Lab design layer: loaded last. One set of tokens, readable sizes, 48px+ targets. */
+:root{
+  --osl-green:#155c50;--osl-green-ink:#0f4137;--osl-green-tint:#e3f0ea;--osl-yellow:#f5a900;
+  --osl-bg:#f6f8f4;--osl-surface:#fff;--osl-line:#d7ded3;--osl-text:#1d3a33;--osl-muted:#53675f;
+  --osl-radius:16px;--osl-shadow:0 2px 10px rgba(16,45,37,.10);--osl-focus:#bd6206;
+}
+
+/* 1. Pathasala panel: fill the screen exactly (previously shifted 8px and clipped). */
+html body #lessons.view:not(.hidden):not(#whiteboard):not(#teacherHome){inset:0!important;width:auto!important;height:auto!important;background:var(--osl-bg);color:var(--osl-text)}
+
+/* 2. Class picker. */
+#lessons .pathasala-picker-trigger{min-height:52px;padding:0 18px;font-size:20px;font-weight:700;color:var(--osl-green-ink);border:1.5px solid var(--osl-line);border-radius:14px;background:var(--osl-surface);box-shadow:var(--osl-shadow)}
+#lessons .pathasala-class-option{min-height:48px;font-size:18px}
+
+/* 3. Book shelf: a responsive grid of large, readable cards instead of a 4-card carousel. */
+#lessons .pathasala-content{width:100%;max-width:1100px;margin:0 auto;padding-top:8px}
+#lessons .pathasala-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px;padding:8px 4px 24px;align-content:start}
+#lessons .pathasala-shelf .pathasala-subject{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:150px;padding:18px 12px;border:1.5px solid var(--osl-line);border-radius:var(--osl-radius);background:var(--osl-surface);color:var(--osl-text);box-shadow:var(--osl-shadow);text-align:center;transition:transform .12s,box-shadow .12s}
+#lessons .pathasala-shelf .pathasala-subject:not(:disabled):active{transform:scale(.98)}
+#lessons .pathasala-shelf .pathasala-subject strong{font-size:20px;line-height:1.35}
+#lessons .pathasala-shelf .pathasala-subject small{font-size:14px;color:var(--osl-muted)}
+#lessons .pathasala-shelf .pathasala-subject:disabled{opacity:.6;box-shadow:none;background:#f1f4ef}
+#lessons .pathasala-shelf .pathasala-subject .pathasala-icon,
+#lessons .pathasala-section-card span{width:52px!important;height:52px!important;display:grid;place-items:center;border-radius:14px;background:var(--osl-green-tint)!important;color:var(--osl-green)!important}
+#lessons .pathasala-shelf .pathasala-subject .pathasala-icon svg{width:28px;height:28px}
+
+/* 4. Book sections (Book / Activity / Quizzes). */
+#lessons .pathasala-book-sections{width:100%;max-width:760px;margin:0 auto}
+#lessons .pathasala-book-sections h2{font-size:28px;color:var(--osl-green-ink);margin:8px 0 18px}
+#lessons .pathasala-section-grid{gap:16px}
+#lessons .pathasala-section-card{min-height:150px!important;gap:12px;padding:16px 8px;border:1.5px solid var(--osl-line);border-radius:var(--osl-radius);box-shadow:var(--osl-shadow)}
+#lessons .pathasala-section-card svg{width:28px!important;height:28px!important}
+#lessons .pathasala-section-card strong{font-size:19px!important}
+#lessons .pathasala-section-card:disabled{opacity:.55;box-shadow:none}
+#lessons .pathasala-empty h2{margin-bottom:8px}
+
+/* 5. Back / Home bar. */
+.saathi-activity-navigation{padding:6px;gap:6px;border:1px solid var(--osl-line);border-radius:18px;background:var(--osl-surface);box-shadow:var(--osl-shadow)}
+.saathi-activity-navigation button{min-height:52px;min-width:72px;padding:0 16px;font-size:17px;font-weight:600;border-radius:14px;color:var(--osl-green-ink)}
+
+/* 6. Saathi menu: one readable column; every entry reachable (the second column used to be clipped). */
+#saathiMenu.open{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;width:min(300px,calc(100vw - 16px))!important;max-height:calc(100dvh - 96px)!important;overflow-y:auto!important;gap:6px!important;padding:12px!important;border-radius:20px!important}
+#saathiMenu.open>button:not(.hidden){display:flex!important;align-items:center;justify-content:flex-start!important;gap:14px;min-height:56px!important;padding:0 16px;font-size:18px!important;border-radius:14px}
+#saathiMenu.open .saathi-title{text-align:left;font-size:18px;padding:4px 6px;color:var(--osl-green-ink)}
+#saathiMenu.open>button svg{flex:0 0 26px;width:26px;height:26px}
+#saathiMenu.open>button.active{background:var(--osl-green)!important;color:#fff!important}
+
+/* 7. Toolbar: one calm ink colour for tools, clear selected state, readable labels. */
+.bottom-bar .tools button{color:#26343a!important}
+.bottom-bar .tools button#clear{color:#b3261e!important}
+.bottom-bar .tools button:disabled{opacity:.4}
+.bottom-bar .tools button.active{background:var(--osl-green-tint)!important;color:var(--osl-green-ink)!important;box-shadow:inset 0 -3px 0 var(--osl-green)}
+.bottom-bar .tools button span,.bottom-bar .tools button small{font-size:11px!important;font-weight:600}
+
+/* 8. Focus visibility everywhere. */
+#lessons button:focus-visible,#saathiMenu button:focus-visible,.saathi-activity-navigation button:focus-visible,.bottom-bar button:focus-visible{outline:3px solid var(--osl-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#lessons .pathasala-shelf .pathasala-subject{transition:none}}
+@media (max-height:480px){
+  #lessons .pathasala-shelf{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+  #lessons .pathasala-shelf .pathasala-subject,#lessons .pathasala-section-card{min-height:104px!important;gap:6px}
+  #lessons .pathasala-shelf .pathasala-subject strong{font-size:16px}
+  #lessons .pathasala-book-sections h2{font-size:22px;margin:4px 0 10px}
+}
+
+/* Layout correction: the content area was a centred flex row, which collapsed the shelf. */
+#lessons .pathasala-content{display:block!important;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 0 88px}
+#lessons .pathasala-shelf{width:100%}
+#lessons .pathasala-shelf .pathasala-subject strong{font-size:20px!important}
+#lessons .pathasala-book-sections{padding-top:8px}
+@media (max-height:480px){#lessons .pathasala-shelf .pathasala-subject strong{font-size:16px!important}#lessons .pathasala-content{padding-bottom:72px}}
+
+/* Keep object actions in one compact row, with overflow on narrow displays. */
+.selection-actions{width:max-content;max-width:calc(100vw - 16px)}
+.selection-action-row{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.selection-action-row button{flex:0 0 48px;min-width:48px;min-height:48px}
+
+/* Centre the book shelf and book sections while retaining scrolling on short screens. */
+#lessons .pathasala-content{display:flex!important;flex-direction:column;align-items:center}
+#lessons .pathasala-shelf{width:100%;margin:auto 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),200px));justify-content:center;align-content:center}
+#lessons .pathasala-book-sections{margin:auto;flex-shrink:0;text-align:center}
+#lessons .class1-activity{margin:auto}
+
+/* File menu: compact neutral surface, clear groups and comfortable touch targets. */
+body .board-file-menu{width:min(252px,calc(100vw - 16px));max-height:calc(100dvh - 64px);padding:7px;gap:2px;border:1px solid #dedede;border-radius:14px;background:#fff;color:#252525;box-shadow:0 10px 30px #0003;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c5c5c5 transparent}
+body .board-file-menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border:0;border-radius:9px;background:transparent;color:#252525;text-align:left;font:500 14px/1.25 system-ui,sans-serif}
+body .board-file-menu button[data-action="Import"],body .board-file-menu button[data-action="Cloud Storage"],body .board-file-menu button[data-action="Settings"]{margin-top:4px;border-top:1px solid #ededed;border-radius:0 0 9px 9px}
+body .board-file-menu .file-menu-icon{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;color:#555}
+body .board-file-menu .file-menu-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body .board-file-menu button:hover,body .board-file-menu button:focus-visible{background:#f1f1f1;color:#111}
+body .board-file-menu button:focus-visible{outline:2px solid #555;outline-offset:-2px}
+body .left-actions #fileMenuTrigger{border-radius:8px;color:#222}
+body .left-actions #fileMenuTrigger[aria-expanded="true"]{background:#e9e9e9;color:#111}
+@media(max-height:480px){body .board-file-menu{max-height:calc(100dvh - 52px);padding:5px}body .board-file-menu button{min-height:48px}}
+
+/* File menu and settings: readable, neutral and usable on short landscape screens. */
+body .board-file-menu{width:min(244px,calc(100vw - 16px));max-height:calc(100dvh - 64px);padding:6px}
+body .board-file-menu button{min-height:48px;gap:10px;padding:7px 11px;font-size:14px}
+dialog.board-app-settings[data-app-settings],dialog.board-app-settings.policy-dialog{box-sizing:border-box;width:min(480px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:18px;border:1px solid #dedede;border-radius:16px;background:#fff;color:#232323;box-shadow:0 16px 42px #0004;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdbdbd transparent}
+dialog.board-app-settings[data-app-settings]::backdrop,dialog.policy-dialog::backdrop{background:#0008}
+dialog.board-app-settings[data-app-settings] h2,dialog.policy-dialog h2{margin:0 0 10px;font:700 20px/1.25 system-ui,sans-serif;color:#202020}
+dialog.board-app-settings[data-app-settings] h3,dialog.policy-dialog h3{margin:16px 0 6px;color:#505050;font:650 13px/1.3 system-ui,sans-serif}
+dialog.board-app-settings[data-app-settings] .setting-row{min-height:58px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 2px;border-bottom:1px solid #ededed}
+dialog.board-app-settings[data-app-settings] .setting-row span{display:flex;flex-direction:column;gap:3px;min-width:0}
+dialog.board-app-settings[data-app-settings] .setting-row strong{font:600 14px/1.3 system-ui,sans-serif;color:#282828}
+dialog.board-app-settings[data-app-settings] .setting-row small,dialog.board-app-settings[data-app-settings] .settings-note{font:12px/1.4 system-ui,sans-serif;color:#686868}
+dialog.board-app-settings[data-app-settings] input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#222}
+dialog.board-app-settings[data-app-settings] .settings-policy-list{display:grid;gap:6px}
+dialog.board-app-settings[data-app-settings] .settings-policy-list button{width:100%;min-height:48px;padding:10px 12px;border:1px solid #e1e1e1;border-radius:9px;background:#f7f7f7;color:#282828;text-align:left;font:500 13px/1.3 system-ui,sans-serif}
+dialog.board-app-settings[data-app-settings] .settings-close,dialog.policy-dialog .settings-close{width:100%;min-height:48px;margin-top:14px;border:1px solid #222;border-radius:10px;background:#222;color:#fff;font:600 14px system-ui,sans-serif}
+dialog.board-app-settings[data-app-settings] button:focus-visible,dialog.board-app-settings[data-app-settings] input:focus-visible,dialog.policy-dialog button:focus-visible{outline:2px solid #555;outline-offset:2px}
+dialog.policy-dialog{width:min(600px,calc(100vw - 24px))}.policy-dialog .settings-policy-text{font:14px/1.55 system-ui,sans-serif;color:#363636}
+@media(max-height:480px){dialog.board-app-settings[data-app-settings],dialog.policy-dialog{max-height:calc(100dvh - 16px);padding:12px 14px}dialog.board-app-settings[data-app-settings] h2,dialog.policy-dialog h2{font-size:17px;margin-bottom:6px}dialog.board-app-settings[data-app-settings] h3{margin-top:10px}dialog.board-app-settings[data-app-settings] .setting-row{min-height:48px;padding:6px 2px}dialog.board-app-settings[data-app-settings] .settings-close{margin-top:8px}}
+
+/* Make closing Settings reachable without scrolling, including short screens. */
+dialog.board-app-settings[data-app-settings] .settings-top-close{position:sticky;top:0;float:right;z-index:2;display:grid;place-items:center;width:48px;height:48px;min-height:48px;margin:-6px -6px 0 8px;padding:0;border:1px solid #e2e2e2;border-radius:10px;background:#f7f7f7;color:#222;font:400 25px/1 system-ui,sans-serif}
+dialog.board-app-settings[data-app-settings] .settings-top-close:hover{background:#ededed}
+dialog.board-app-settings[data-app-settings] h2{min-height:40px;display:flex;align-items:center}
+dialog.board-app-settings[data-app-settings] .app-language-setting{clear:both}
+dialog.board-app-settings[data-app-settings] .app-language-setting legend{font:650 13px/1.3 system-ui,sans-serif;color:#505050}
+dialog.board-app-settings[data-app-settings] .app-language-setting button{min-height:48px;padding:8px 14px;border:1px solid #ddd;border-radius:10px;font:600 14px system-ui,sans-serif}
+@media(max-height:480px){dialog.board-app-settings[data-app-settings] .settings-top-close{margin:-3px -3px 0 8px}dialog.board-app-settings[data-app-settings] h2{min-height:42px}}
+
+/* Let tall activities scroll from the top on short landscape displays. */
+#lessons .pathasala-content{justify-content:flex-start!important}
+#lessons .pathasala-content>.class1-activity{flex:0 0 auto}
+
+/* Align all bottom groups and preserve touch targets on compact screens. */
+@media(max-width:899px),(max-height:479px){
+ .left-actions,.page-dock{box-sizing:border-box;height:52px;min-height:52px;align-items:center}
+ .left-actions button,.left-actions #activityMenu,.left-actions #fileMenuTrigger,.page-dock .page-controls button{box-sizing:border-box;width:48px;min-width:48px;height:48px;min-height:48px}
+ .left-actions button svg,.left-actions #fileMenuTrigger svg,.page-dock .page-controls button svg{width:19px;height:19px}
+ .left-actions button span,.left-actions #fileMenuTrigger span,.page-dock .page-controls button .dock-tool-name{font-size:9px;line-height:1.1}
+ .page-dock .page-controls>span{min-width:36px;font-size:10px}
+}
+
+/* Split writing controls: one consistent, edge-aligned surface per user. */
+body.split-mode .zone-tools{bottom:env(safe-area-inset-bottom,0px);align-items:end}
+body.split-mode .zone-tool{box-sizing:border-box;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:4px;max-width:calc(100% - 8px);min-height:46px;padding:4px 6px;border:1px solid #d8d8d8;border-bottom:0;border-radius:10px 10px 0 0;background:#fff;color:#222;box-shadow:0 -4px 16px #0002}
+body.split-mode .zone-tool strong{display:grid;place-items:center;flex:0 0 18px;width:18px;height:28px;padding:0;color:#4c4c4c;font:700 12px system-ui,sans-serif}
+body.split-mode .zone-tool .zone-color-trigger,body.split-mode .zone-tool .zone-pen-trigger{box-sizing:border-box;flex:0 0 34px;width:34px;height:34px;min-width:34px;min-height:34px;border-radius:8px}
+body.split-mode .zone-tool .zone-color-trigger{border:1px solid #e4e4e4;background:#fafafa}
+body.split-mode .zone-tool .zone-color-trigger:before{width:22px;height:22px;border:1px solid #909b95}
+body.split-mode .zone-tool .zone-pen-trigger{border:1px solid #dedede;background:#fafafa;color:#222}
+body.split-mode .zone-tool .zone-pen-trigger[aria-expanded=true],body.split-mode .zone-tool .zone-color-trigger[aria-expanded=true]{outline:2px solid #333;outline-offset:-2px;background:#ededed}
+body.split-mode .zone-tool input[type=range]{flex:0 1 48px;width:48px;min-width:24px;height:34px;accent-color:#222}
+body.split-mode .zone-stroke-preview{width:20px;height:26px;flex:0 0 20px;border-radius:6px;background:#53565a}
+body.split-mode .zone-color-menu,body.split-mode .zone-pen-menu{gap:4px;padding:6px;border:1px solid #ddd;border-radius:12px;background:#fff;box-shadow:0 8px 24px #0003}
+body.split-mode .zone-color-menu button[aria-pressed=true],body.split-mode .zone-pen-menu button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #222}
+body.split-mode .zone-tool button:focus-visible,body.split-mode .zone-tool input:focus-visible,body.split-mode .split-session-controls button:focus-visible{outline:2px solid #555;outline-offset:2px}
+body.split-mode .split-session-controls{top:auto;bottom:calc(49px + env(safe-area-inset-bottom,0px));right:calc(6px + env(safe-area-inset-right,0px));gap:4px;padding:4px;border:1px solid #dedede;border-radius:10px;background:#fff;box-shadow:0 5px 16px #0002}
+body.split-mode .split-session-controls button{min-width:46px;height:34px;min-height:34px;padding:4px 8px;border-radius:7px;font:600 11px system-ui,sans-serif}
+@media(max-width:850px){body.split-mode .zone-tool{gap:2px;padding:3px 4px}body.split-mode .zone-tool strong{flex-basis:15px;width:15px;font-size:11px}body.split-mode .zone-tool .zone-color-trigger,body.split-mode .zone-tool .zone-pen-trigger{flex-basis:30px;width:30px;height:30px;min-width:30px;min-height:30px}body.split-mode .zone-tool input[type=range]{flex-basis:30px;width:30px;min-width:18px}body.split-mode .zone-stroke-preview{flex-basis:16px;width:16px;height:24px}}
+.teaching-language-setting{border:0;padding:0;margin:12px 0}.teaching-language-setting legend{font:650 13px/1.3 system-ui,sans-serif;color:#505050}.teaching-language-current{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:7px;padding:0 12px;border:1px solid #dedede;border-radius:10px;background:#f7f7f7;font-size:14px}.teaching-language-setting small{display:block;margin-top:5px;color:#666;font:12px/1.4 system-ui,sans-serif}

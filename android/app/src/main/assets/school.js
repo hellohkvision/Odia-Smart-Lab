@@ -6,7 +6,7 @@
  <div class="school-section-title"><h2>Choose an activity</h2><span>Made for classroom participation</span></div><div class="school-activities">
  <button data-open="alphabet"><span class="school-symbol">ଅ</span><strong>Letter studio</strong><small>Explore Odia vowels & trace letters</small><span aria-hidden="true">↗</span></button>
  <button data-open="lessons"><span class="school-symbol">▤</span><strong>Guided lessons</strong><small>Practice vowels and Odia numbers</small><span aria-hidden="true">↗</span></button>
- <button data-open="quiz"><span class="school-symbol">✦</span><strong>Classroom quiz</strong><small>Four questions to learn together</small><span aria-hidden="true">↗</span></button></div>
+ <button data-open="quiz"><span class="school-symbol">✦</span><strong>Classroom quiz</strong><small>Join or create a classroom quiz</small><span aria-hidden="true">↗</span></button></div>
  <div class="school-note">✧ <span><strong>Small steps, lasting learning.</strong> Start with a letter, invite students to trace, then try a quiz together.</span></div></div>
  <aside class="school-planner"><span class="school-eyebrow">PREPARE & TEACH</span><h2>Today’s lesson</h2><label for="schoolTopic">Lesson focus</label><input id="schoolTopic" maxlength="100" placeholder="e.g. Meet the Odia vowels"><label for="schoolGoal">Learning goal</label><textarea id="schoolGoal" rows="3" maxlength="500" placeholder="What will your students learn today?"></textarea><div class="school-checks"><label><input type="checkbox" data-step="0"> Introduce & demonstrate</label><label><input type="checkbox" data-step="1"> Practice together</label><label><input type="checkbox" data-step="2"> Check understanding</label></div><p id="schoolSaved" role="status">Plan saved on this device only.</p><div class="school-timer"><div><h3>Activity timer</h3><label for="schoolMinutes">Minutes</label><input id="schoolMinutes" type="number" min="1" max="120" value="5"></div><output id="schoolTime" aria-label="Time remaining">05:00</output></div><div class="school-timer-actions"><button id="schoolStart">Start timer</button><button id="schoolReset">Reset</button></div><p id="schoolTimerStatus" role="status">Set a pace that works for your class.</p></aside></div>`;
  document.querySelector('main').append(home);
@@ -53,7 +53,7 @@
  const classSelect=document.querySelector('#classroomClass');classSelect.setAttribute('aria-label','Class');
  const contentLabel=document.createElement('p');contentLabel.className='activity-content-label';contentLabel.textContent='Odia learning activities';
  document.querySelector('#lessons').prepend(contentLabel);
- const quizLabel=contentLabel.cloneNode(true);document.querySelector('#quiz').prepend(quizLabel);
+
  // Do not cover writing with a permanent selection toast.
  function sessionChanged(){document.querySelector('#status').textContent='';}
  classSelect.addEventListener('change',sessionChanged);subject.addEventListener('change',sessionChanged);
@@ -717,7 +717,7 @@
  const custom=document.createElement('input');custom.type='color';custom.setAttribute('aria-label','Custom selected object color');custom.oninput=()=>window.boardSelectionAction(colorMode,custom.value);colors.append(custom);
  const opacityLabel=document.createElement('label');opacityLabel.className='selection-opacity';opacityLabel.textContent='Opacity';const opacity=document.createElement('input');opacity.type='range';opacity.min='0';opacity.max='100';opacity.step='5';opacity.setAttribute('aria-label','Fill opacity');opacity.onchange=()=>window.boardSelectionAction('opacity',Number(opacity.value)/100);opacityLabel.append(opacity);palette.append(colors,opacityLabel);panel.append(palette,row);document.body.append(panel);
  function openColors(mode){const info=window.boardSelectionInfo();if(!info)return;if(mode==='fill'&&!info.closed)return;const same=!palette.classList.contains('hidden')&&colorMode===mode;colorMode=mode;palette.classList.toggle('hidden',same);none.hidden=mode!=='fill';opacityLabel.hidden=mode!=='fill';custom.value=(mode==='fill'?info.fillColor:info.borderColor)||'#ffffff';opacity.value=String(Math.round(info.fillOpacity*100));fill.setAttribute('aria-expanded',String(!same&&mode==='fill'));border.setAttribute('aria-expanded',String(!same&&mode==='border'));update()}
- function update(){const info=window.boardSelectionInfo(),visible=!!info&&!document.body.classList.contains('activity-not-board')&&!document.body.classList.contains('split-mode');panel.classList.toggle('hidden',!visible);fill.disabled=!info?.closed||!!info?.hasLocked;edit.style.display=info?.kind==='sticky'?'':'none';lock.setAttribute('aria-label',info?.locked?'Unlock object':'Lock object');lock.title=info?.locked?'Unlock object':'Lock object';lock.querySelector('small').textContent=info?.locked?'Unlock':'Lock';lock.querySelector('span').innerHTML=icon(info?.locked?'Unlock':'Lock');for(const b of row.querySelectorAll('button'))if(b!==lock&&b!==fill)b.disabled=!!info?.hasLocked;border.disabled=!!info?.hasLocked||info?.kind==='selectionGroup';if(!visible){closePalette();return}const r=canvas.getBoundingClientRect(),b=info.bounds,bar=bottomBar.getBoundingClientRect(),box=panel.getBoundingClientRect(),maxBottom=Math.min(r.bottom,bar.top),left=r.left+(b.left+b.right)*r.width/2-box.width/2,above=r.top+b.top*r.height-box.height-14,below=r.top+b.bottom*r.height+18;panel.style.bottom='auto';panel.style.left=Math.max(4,Math.min(left,innerWidth-box.width-4))+'px';panel.style.top=Math.max(4,Math.min(above>=r.top+4?above:below,maxBottom-box.height-4))+'px'}
+ function update(){const info=window.boardSelectionInfo(),visible=!!info&&!document.body.classList.contains('activity-not-board')&&!document.body.classList.contains('split-mode');panel.classList.toggle('hidden',!visible);fill.disabled=!info?.closed||!!info?.hasLocked;edit.style.display=info?.kind==='sticky'?'':'none';lock.setAttribute('aria-label',info?.locked?'Unlock object':'Lock object');lock.title=info?.locked?'Unlock object':'Lock object';lock.querySelector('small').textContent=info?.locked?'Unlock':'Lock';lock.querySelector('span').innerHTML=icon(info?.locked?'Unlock':'Lock');for(const b of row.querySelectorAll('button'))if(b!==lock&&b!==fill)b.disabled=!!info?.hasLocked;border.disabled=!!info?.hasLocked||info?.kind==='selectionGroup';if(!visible){closePalette();return}const r=canvas.getBoundingClientRect(),b=info.bounds,bar=bottomBar.getBoundingClientRect(),box=panel.getBoundingClientRect(),maxBottom=Math.min(r.bottom,bar.top),left=r.left+(b.left+b.right)*r.width/2-box.width/2,above=r.top+b.top*r.height-box.height-14,below=r.top+b.bottom*r.height+18;panel.style.bottom='auto';panel.style.left=Math.max(4,Math.min(left,innerWidth-box.width-4))+'px';panel.style.top=Math.max(4,Math.min(below+box.height<=maxBottom-4?below:above,maxBottom-box.height-4))+'px'}
  document.addEventListener('boardselectionchange',update);window.addEventListener('resize',update);new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:['class']});update();
 })();
 // Keep Clear next to Eraser, and the history controls next to More.
@@ -817,7 +817,7 @@
  nav.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b&&b.dataset.tab!=='whiteboard'){active=true;history=[]}},true);
  tab=function(name){const previous=document.querySelector('.view:not(.hidden)')?.id;if(active&&!returning&&previous&&previous!==name)history.push(previous);originalTab(name);if(name==='whiteboard'){active=false;history=[]}controls.classList.toggle('hidden',!active||name==='whiteboard')};
  function go(name){returning=true;try{const target=nav.querySelector('[data-tab="'+name+'"]');if(target)target.click();else tab(name)}finally{returning=false}}
- back.onclick=()=>{const section=document.getElementById('lessons');const subjectBack=!section.classList.contains('hidden')?section.querySelector('.pathasala-subject-back'):null;if(subjectBack){subjectBack.click();return}const previous=history.pop()||'whiteboard';go(previous);if(previous==='whiteboard'){nav.classList.add('open');menu.setAttribute('aria-expanded','true')}};
+ back.onclick=()=>{if(window.saathiQuizBack?.())return;const section=document.getElementById('lessons');const subjectBack=!section.classList.contains('hidden')?section.querySelector('.pathasala-subject-back'):null;if(subjectBack){subjectBack.click();return}const previous=history.pop()||'whiteboard';go(previous);if(previous==='whiteboard'){nav.classList.add('open');menu.setAttribute('aria-expanded','true')}};
  home.onclick=()=>go('whiteboard');
 })();
 // Pathasala starts empty until its custom content is added.
@@ -840,40 +840,32 @@
  }
  function hasLiteratureContent(book){return select.value==='6'&&typeof book.url==='string'&&book.url.endsWith('/CLASS-VI/Sahitya_Sudha_Final_176_Web.pdf');}
  function openBookSection(book,label){
+  if(select.value==='1'&&label==='Activity'&&typeof window.openClassOneActivities==='function'){window.openClassOneActivities({container:content,book,onBack:()=>showBookSections(book)});return;}
   if(hasLiteratureContent(book)&&typeof window.openLiteratureBookActivities==='function'){
    window.openLiteratureBookActivities({mode:label==='Quizzes'?'quiz':'activity',returnFocus:document.activeElement});
    return;
   }
   showSectionPlaceholder(book,label);
  }
- function showSectionPlaceholder(book,label){content.replaceChildren();const panel=document.createElement('div');panel.className='pathasala-book-sections';const back=document.createElement('button');back.type='button';back.className='pathasala-subject-back';back.onclick=()=>showBookSections(book);const title=document.createElement('h2');title.textContent=book.title+' · '+label;const message=document.createElement('p');message.textContent=label==='Activity'?'Activities have not been added for this book yet.':'Quizzes have not been added for this book yet.';panel.append(back,title,message);content.append(panel)}
+ function showSectionPlaceholder(book,label){content.replaceChildren();const panel=document.createElement('div');panel.className='pathasala-book-sections pathasala-empty';const back=document.createElement('button');back.type='button';back.className='pathasala-subject-back';back.setAttribute('aria-label','Back to '+book.title);back.onclick=()=>showBookSections(book);const title=document.createElement('h2');title.textContent=book.title+' · '+label;const icon=document.createElement('div');icon.className='pathasala-empty-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML=bookIcon;const odia=document.createElement('p');odia.lang='or';odia.className='pathasala-empty-or';odia.textContent=label==='Activity'?'ଏହି ବହି ପାଇଁ ଅଭ୍ୟାସ ଏପର୍ଯ୍ୟନ୍ତ ଯୋଡ଼ାଯାଇନାହିଁ।':'ଏହି ବହି ପାଇଁ କୁଇଜ୍ ଏପର୍ଯ୍ୟନ୍ତ ଯୋଡ଼ାଯାଇନାହିଁ।';const message=document.createElement('p');message.textContent=label==='Activity'?'Activities have not been added for this book yet.':'Quizzes have not been added for this book yet.';panel.append(back,title,icon,odia,message);if(book.url&&window.AndroidBoard&&typeof window.AndroidBoard.openOfficialBook==='function'){const open=document.createElement('button');open.type='button';open.className='pathasala-empty-open';open.textContent='ବହି ଖୋଲନ୍ତୁ · Open book';open.onclick=()=>window.AndroidBoard.openOfficialBook(book.url);panel.append(open)}content.append(panel)}
  function showBooks(){
   content.replaceChildren();const books=officialBooks[select.value]||[];
   if(!books.length){const empty=document.createElement('p');empty.textContent='ଏହି ଶ୍ରେଣୀ ପାଇଁ ବହି ଉପଲବ୍ଧ ନାହିଁ।';content.append(empty);return}
-  const carousel=document.createElement('div');carousel.className='pathasala-carousel';
-  const viewport=document.createElement('div');viewport.className='pathasala-subject-pages';
-  const dots=document.createElement('div');dots.className='pathasala-subject-dots';dots.setAttribute('aria-label','Book pages');
-  const pages=[];
-  for(let i=0;i<books.length;i+=4){
-   const page=document.createElement('div');page.className='pathasala-subject-page';
-   const pageBooks=books.slice(i,i+4);page.style.gridTemplateColumns='repeat(8,minmax(0,1fr))';
-   for(const [index,book] of pageBooks.entries()){
+  const shelf=document.createElement('div');shelf.className='pathasala-shelf';
+  {
+   for(const book of books){
     const button=document.createElement('button');button.type='button';button.className='pathasala-subject';
-    button.style.gridColumn=index===0?(5-pageBooks.length)+' / span 2':'span 2';
-    const available=hasLiteratureContent(book)||!!(book.url&&window.AndroidBoard&&typeof window.AndroidBoard.openOfficialBook==='function');
+    const available=hasLiteratureContent(book)||(select.value==='1'&&typeof window.openClassOneActivities==='function')||!!(book.url&&window.AndroidBoard&&typeof window.AndroidBoard.openOfficialBook==='function');
     button.disabled=!available;button.setAttribute('aria-label',book.title+(available?'':' — unavailable'));
     const icon=document.createElement('span');icon.className='pathasala-icon';icon.innerHTML=bookIcon;
-    const title=document.createElement('strong');title.textContent=book.title;title.style.cssText='overflow-wrap:anywhere;font-size:clamp(12px,2vw,18px)';
+    const title=document.createElement('strong');title.textContent=book.title;title.style.overflowWrap='anywhere';
     button.append(icon,title);
     if(!available){const label=document.createElement('small');label.textContent='ଉପଲବ୍ଧ ନାହିଁ';button.append(label)}
     else button.onclick=()=>showBookSections(book);
-    page.append(button);
+    shelf.append(button);
    }
-   viewport.append(page);pages.push(page);
   }
-  const indicators=pages.map((_,i)=>{const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','Book page '+(i+1)+' of '+pages.length);dot.onclick=()=>viewport.scrollTo({left:i*viewport.clientWidth,behavior:'smooth'});dots.append(dot);return dot});
-  function update(){const n=viewport.clientWidth?Math.min(pages.length-1,Math.round(viewport.scrollLeft/viewport.clientWidth)):0;indicators.forEach((dot,i)=>{dot.classList.toggle('active',i===n);if(i===n)dot.setAttribute('aria-current','page');else dot.removeAttribute('aria-current')})}
-  viewport.addEventListener('scroll',update,{passive:true});carousel.append(viewport,dots);content.append(carousel);update();
+  content.append(shelf);
  }
  select.addEventListener('change',()=>{try{localStorage.setItem('pathasala-class',select.value)}catch{}showBooks()});showBooks();
 })();
@@ -889,7 +881,7 @@
  trigger.onclick=()=>{const open=menu.classList.toggle('hidden')===false;trigger.setAttribute('aria-expanded',String(open))};document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target))close()},true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.classList.contains('hidden')){close();trigger.focus()}});select.addEventListener('change',update);wrap.append(trigger,menu);header.append(wrap);update();
 })();
 // Saathi exposes only the three requested classroom destinations.
-(()=>{document.querySelector('#saathiMenu [data-tab="quiz"]')?.classList.add('hidden');lang.classList.add('hidden');full.classList.add('hidden')})();
+(()=>{lang.classList.add('hidden');full.classList.add('hidden')})();
 // App-styled board pattern selector; the existing select remains the source of truth.
 (()=>{
  const select=document.getElementById('paper');if(!select||!boardSettings.contains(select))return;

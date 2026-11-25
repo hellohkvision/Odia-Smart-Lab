@@ -889,7 +889,7 @@ html,body,button,a,input,select,textarea,[role='button']{-webkit-tap-highlight-c
 #lessons .pathasala-section-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:100px;padding:10px 4px;border:1px solid #e0e6e7;border-radius:12px;background:#fff;color:#25313a}
 #lessons .pathasala-section-card span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#eaf2fd;color:#416aa0}
 #lessons .pathasala-section-card:nth-child(2) span{background:#fff2df;color:#a36c2d}#lessons .pathasala-section-card:nth-child(3) span{background:#eaf5ef;color:#467d62}
-#lessons .pathasala-section-card svg{width:21px;height:21px}#lessons .pathasala-section-card strong{font-size:12px}
+#lessons .pathasala-section-card svg{width:21px;height:21px}#lessons .pathasala-section-card strong{font-size:14px}
 .board-pattern-choices{display:flex;gap:5px;width:100%}.board-pattern-choices button{flex:1;min-width:0;min-height:40px;padding:5px;border:1px solid #ddd;border-radius:8px;background:#f5f5f5;color:#333;font-size:11px}.board-pattern-choices button[aria-pressed=true]{background:#222;color:#fff;border-color:#222}
 .app-color-dialog{box-sizing:border-box;width:min(290px,calc(100vw - 24px));max-height:calc(100dvh - 20px);overflow:auto;padding:12px;border:1px solid #ddd;border-radius:14px;background:#fff;color:#222;box-shadow:0 10px 32px #0003}.app-color-dialog::backdrop{background:#0007}.app-color-dialog h2{font-size:14px;margin:0 0 8px}.app-color-wheel{display:block;width:min(160px,38vh);height:min(160px,38vh);margin:0 auto 8px;border-radius:50%;touch-action:none;background:transparent}.app-color-light{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600}.app-color-light input{flex:1;min-width:0;accent-color:#333}.app-color-values{display:flex;align-items:center;gap:8px;margin-top:6px}.app-color-preview{width:30px;height:30px;border-radius:50%;border:1px solid #aaa;flex:none}.app-color-values label{display:flex;align-items:center;gap:6px;font-size:11px}.app-color-hex{width:90px;min-height:32px;padding:4px;border:1px solid #ddd;border-radius:6px;color:#222;background:#fff;font-size:12px}.app-color-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}.app-color-actions button{min-height:36px;padding:5px 14px;border:1px solid #ddd;border-radius:7px;background:#f4f4f4;font-size:12px}.app-color-actions [data-action=apply]{background:#222;color:#fff;border-color:#222}
 /* Keep Select and More in reach; move excess tools into the More menu. */
@@ -1024,3 +1024,11 @@ body:not(.activity-not-board) .board-brand:after{width:32px;height:5px;margin-to
 #penOptions .pen-more-options summary:focus-visible{outline:2px solid #0787e8;outline-offset:-2px;border-radius:6px}
 #penOptions .pen-preset-heading{padding:1px 3px 3px;color:#607891;font:600 10px/1.3 system-ui,sans-serif}
 #penOptions .pen-behavior-options{margin-top:2px}
+
+#lessons .pathasala-empty{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+#lessons .pathasala-empty-icon{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:#eaf2fd;color:#416aa0;margin:6px 0}
+#lessons .pathasala-empty-icon svg{width:30px;height:30px}
+#lessons .pathasala-empty p{margin:0;max-width:44ch;line-height:1.6}
+#lessons .pathasala-empty-or{font-size:17px;font-weight:600}
+#lessons .pathasala-empty-open{min-height:48px;margin-top:10px;padding:0 20px;border:1px solid #155c50;border-radius:12px;background:#155c50;color:#fff;font-weight:600}
+#lessons .pathasala-empty-open:focus-visible{outline:3px solid #bd6206;outline-offset:2px}

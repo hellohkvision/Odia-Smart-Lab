@@ -20,6 +20,7 @@ public class MainActivity extends Activity {
     private static final int SAVE_PDF = 1004;
     private static final int OPEN_SVG = 1005;
     private static final int OPEN_IMAGE = 1006;
+    private static final int OPEN_OFFICE = 1007;
     private String pendingPdf;
     private byte[] pendingDocument;
     private WebView webView;
@@ -77,6 +78,14 @@ public class MainActivity extends Activity {
     }
 
     private class BoardExport {
+        @JavascriptInterface public String getAppVersion() {
+            try {
+                return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            } catch (android.content.pm.PackageManager.NameNotFoundException ignored) {
+                return "";
+            }
+        }
+
         @JavascriptInterface public void openOfficialBook(String url) {
             if (url == null) return;
             Uri uri = Uri.parse(url);
@@ -90,6 +99,21 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public void openPdfReader() {
             runOnUiThread(() -> startActivity(new Intent(MainActivity.this, PdfReaderActivity.class)));
+        }
+
+        @JavascriptInterface public void openOfficeDocument(String kind) {
+            runOnUiThread(() -> {
+                String[] types;
+                if ("word".equals(kind)) types = new String[]{"application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"};
+                else if ("ppt".equals(kind)) types = new String[]{"application/vnd.ms-powerpoint", "application/vnd.openxmlformats-officedocument.presentationml.presentation"};
+                else return;
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("*/*");
+                intent.putExtra(Intent.EXTRA_MIME_TYPES, types);
+                try { startActivityForResult(intent, OPEN_OFFICE); }
+                catch (android.content.ActivityNotFoundException e) { showBoardNotice("No file picker available", true); }
+            });
         }
 
         @JavascriptInterface public void closeApp() { runOnUiThread(() -> finish()); }
@@ -209,6 +233,19 @@ public class MainActivity extends Activity {
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == OPEN_OFFICE) {
+            if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
+            Uri uri = data.getData();
+            String mime = getContentResolver().getType(uri);
+            if (mime == null) mime = "application/octet-stream";
+            Intent view = new Intent(Intent.ACTION_VIEW);
+            view.setDataAndType(uri, mime);
+            view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            view.setClipData(android.content.ClipData.newRawUri("Document", uri));
+            try { startActivity(Intent.createChooser(view, "Open document with")); }
+            catch (android.content.ActivityNotFoundException e) { showBoardNotice("Install a compatible Word or PowerPoint viewer to open this file.", true); }
+            return;
+        }
         if (requestCode == OPEN_IMAGE) {
             if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
             Uri uri = data.getData();
