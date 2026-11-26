@@ -98,7 +98,7 @@
 
   function showJoin() {
     quizScreen = 'join';
-    content.innerHTML = '<form class="sq-editor"><h2>Join a quiz</h2>'
+    content.innerHTML = '<form class="sq-editor sq-code-panel"><h2>Join a quiz</h2>'
       + '<label>Teacher’s quiz code<textarea rows="3" maxlength="240000" required placeholder="Paste quiz code"></textarea></label>'
       + '<p class="sq-muted">Play at your own pace on this device.</p><p role="status" class="sq-muted"></p><div class="sq-actions"></div></form>';
     const form = content.querySelector('form');
@@ -116,7 +116,7 @@
 
   function showShare(deck) {
     quizScreen = 'share';
-    content.innerHTML = '<div class="sq-editor"><h2>Share quiz code</h2><p>Share this code to play independently on another device. This is not a live session.</p>'
+    content.innerHTML = '<div class="sq-editor sq-code-panel"><h2>Share quiz code</h2><p>Share this code to play independently on another device. This is not a live session.</p>'
       + '<label>Quiz code<textarea rows="4" readonly></textarea></label><p role="status" class="sq-muted"></p><div class="sq-actions"></div></div>';
     const code = content.querySelector('textarea');
     const bytes = new TextEncoder().encode(JSON.stringify(deck));
@@ -238,14 +238,17 @@
           choices.querySelectorAll('input[type="checkbox"]').forEach(other => { if (other !== check) other.checked = false; });
         }
       };
-      mark.append(check, 'Correct');
+      check.setAttribute('aria-label', 'Mark option ' + String.fromCharCode(65 + index) + ' correct');
+      mark.title = check.getAttribute('aria-label');
+      mark.append(check, line('span', '✓'));
       option.append(label, mark);
       choices.append(option);
     }
     const options = [...choices.children];
     function resetType() {
       row.dataset.type = type;
-      changeType.textContent = typeNames[type] + '  ▾';
+      choices.dataset.hint = type === 'order' ? 'Enter answers in the correct order' : type === 'written' ? 'Accepted answers' : 'Tick the correct ' + (type === 'multi' ? 'answers' : 'answer');
+      changeType.textContent = (type === 'single' ? 'Multiple choice' : typeNames[type]) + '  ▾';
       changeType.setAttribute('aria-label', 'Change question type. ' + typeNames[type]);
       const boolean = type === 'boolean';
       options.forEach((option, index) => {
@@ -269,7 +272,7 @@
   function showEditor(savedIndex) {
     quizScreen = 'editor';
     const existing = saved[savedIndex];
-    content.innerHTML = '<form class="sq-editor"><h2>' + (existing ? 'Edit quiz' : 'Create quiz') + '</h2>'
+    content.innerHTML = '<form class="sq-editor sq-studio"><h2>' + (existing ? 'Edit quiz' : 'Create quiz') + '</h2>'
       + '<label>Quiz title<input class="sq-title" placeholder="Name your quiz" maxlength="120" required></label><div class="sq-deck-form"></div>'
       + '<p role="status" class="sq-muted"></p><div class="sq-actions"></div></form>';
     const form = content.querySelector('form');
@@ -310,7 +313,7 @@
       section.disabled = !questions.children.length;
       setSection(false);
     }
-    nav.append(prev, count, next, remove, section);
+    nav.append(prev, count, next, repeat, remove, section);
     function addQuestion(type) {
       editorQuestion(questions, null, type);
       display(questions.children.length - 1);
@@ -321,7 +324,7 @@
     form.noValidate = true;
     const save = button('Save quiz', () => {}, true);
     save.type = 'submit';
-    form.querySelector('.sq-actions').append(repeat, save, button('Add question', () => {
+    form.querySelector('.sq-actions').append(save, button('Add question', () => {
       if (questions.children.length < 50) chooseQuestionType(addQuestion, null, true);
       else form.querySelector('[role="status"]').textContent = 'A quiz can have up to 50 questions.';
     }));
@@ -465,6 +468,7 @@
     const answerText = item.correct.map(index => item.choices[index]).join(', ');
     const feedback = content.querySelector('.sq-feedback');
     feedback.dataset.result = correct ? 'correct' : 'incorrect';
+    content.querySelector('.sq-round').classList.add('sq-reviewed');
     feedback.textContent = (timedOut ? 'Time is up. ' : correct ? 'Correct! +' + points + '. ' : 'Incorrect. ') + 'Correct answer: ' + answerText;
     const last = session.index + 1 === session.deck.questions.length;
     const next = button(last ? 'See results' : 'Next question', last ? showResults : () => {
